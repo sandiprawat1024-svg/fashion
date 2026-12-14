@@ -10,7 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -19,9 +19,10 @@
             maroon: { 950: '#330505', 900: '#4A0808', 800: '#7F1212', 700: '#9B1C1C', 600: '#B42525', 50: '#FDF2F2' },
             gold: { 600: '#9A7212', 500: '#C59622', 400: '#E5B942', 200: '#F3DFA0', 100: '#FEF7E0' },
             ivory: '#FAF8F5',
+            ink: '#332F2E',
           },
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           }
         }
@@ -30,180 +31,366 @@
   </script>
 
   <style>
-    :root { --maroon-900:#4A0808; --maroon-800:#7F1212; --gold-500:#C59622; --gold-600:#9A7212; --ivory:#FAF8F5; }
+    :root {
+      --maroon-900: #4A0808;
+      --maroon-800: #7F1212;
+      --gold-500: #C59622;
+      --gold-600: #9A7212;
+      --ivory: #FAF8F5;
+      --ink: #332F2E;
+    }
     html { -webkit-text-size-adjust: 100%; }
     body {
-      background:#fff; color:#1C1917; overflow-x:hidden;
+      background: #fff;
+      color: var(--ink);
+      overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
       padding-bottom: calc(76px + env(safe-area-inset-bottom));
-      line-height: 1.6;
+      line-height: 1.65;
+      font-variant-numeric: lining-nums tabular-nums;
     }
-    body.no-scroll { overflow:hidden; }
-    @media (min-width:768px){ body { padding-bottom:0; } }
-    img { max-width:100%; }
-    :focus-visible { outline:2px solid var(--gold-500); outline-offset:2px; border-radius:6px; }
-    button { font-family:inherit; }
+    body.no-scroll { overflow: hidden; }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    img { max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; border-radius: 6px; }
+    button { font-family: inherit; }
 
     /* Layout helpers */
-    .wrap { width:100%; max-width:80rem; margin-inline:auto; padding-inline:1rem; }
-    @media (min-width:640px){ .wrap { padding-inline:1.5rem; } }
-    @media (min-width:1024px){ .wrap { padding-inline:2rem; } }
-    .section { padding-block:3rem; }
-    @media (min-width:640px){ .section { padding-block:4.5rem; } }
+    .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+    @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+    @media (min-width: 1024px) { .wrap { padding-inline: 2rem; } }
+    .section { padding-block: 3rem; }
+    @media (min-width: 640px) { .section { padding-block: 4.5rem; } }
 
-    /* Type helpers */
-    .eyebrow { font-size:.75rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-600); }
-    .eyebrow-line { display:inline-flex; align-items:center; gap:.75rem; }
-    .eyebrow-line::before, .eyebrow-line::after { content:""; width:28px; height:1px; background:linear-gradient(90deg,transparent,var(--gold-500)); }
-    .eyebrow-line::after { transform:scaleX(-1); }
-    .h-display { font-family:'Playfair Display',Georgia,serif; color:var(--maroon-900); font-weight:700; line-height:1.18; letter-spacing:-.005em; }
+    /* Typography Hierarchy */
+    .eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-600);
+    }
+    .eyebrow-line { display: inline-flex; align-items: center; gap: 0.75rem; }
+    .eyebrow-line::before, .eyebrow-line::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-500));
+    }
+    .eyebrow-line::after { transform: scaleX(-1); }
+    .h-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--maroon-900);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .h-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--maroon-900);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .num-aligned {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
 
     /* Buttons */
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:.7rem 1.25rem; border-radius:.75rem; font-weight:600; font-size:.9375rem; line-height:1.2; text-align:center; cursor:pointer; transition:background .2s,border-color .2s,box-shadow .2s,transform .15s; }
-    .btn:active { transform:scale(.98); }
-    .btn-primary { background:linear-gradient(180deg,#8B1515,#6C0F0F); color:#fff; box-shadow:0 8px 18px -10px rgba(127,18,18,.8); }
-    .btn-primary:hover { background:linear-gradient(180deg,#7F1212,#5A0B0B); }
-    .btn-ghost { background:#fff; color:#1C1917; border:1px solid #D6D3D1; }
-    .btn-ghost:hover { border-color:var(--maroon-800); color:var(--maroon-800); }
-    .btn-gold { background:#fff; color:var(--maroon-900); border:1px solid var(--gold-500); }
-    .btn-gold:hover { background:#FEF7E0; }
-    .btn-sm { min-height:42px; padding:.5rem 1rem; font-size:.8125rem; border-radius:.625rem; }
-    .back-link { display:inline-flex; align-items:center; min-height:44px; font-size:.8125rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--maroon-800); cursor:pointer; }
-    .back-link:hover { text-decoration:underline; text-underline-offset:4px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.7rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #8B1515, #6C0F0F);
+      color: #fff;
+      box-shadow: 0 8px 18px -10px rgba(127, 18, 18, 0.8);
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #7F1212, #5A0B0B); }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid #D6D3D1; }
+    .btn-ghost:hover { border-color: var(--maroon-800); color: var(--maroon-800); }
+    .btn-gold { background: #fff; color: var(--maroon-900); border: 1px solid var(--gold-500); }
+    .btn-gold:hover { background: #FEF7E0; }
+    .btn-sm { min-height: 42px; padding: 0.5rem 1rem; font-size: 0.8125rem; border-radius: 0.625rem; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--maroon-800);
+      cursor: pointer;
+    }
+    .back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
     /* Cards */
-    .card { background:#fff; border:1px solid rgba(214,211,209,.7); border-radius:1rem; box-shadow:0 1px 2px rgba(74,8,8,.04), 0 12px 32px -20px rgba(74,8,8,.3); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-    @media (hover:hover){ .card-hover:hover { transform:translateY(-3px); border-color:rgba(197,150,34,.6); box-shadow:0 2px 4px rgba(74,8,8,.05), 0 20px 40px -20px rgba(74,8,8,.4); } }
-    .card-hover:active { transform:scale(.99); }
+    .card {
+      background: #fff;
+      border: 1px solid rgba(214, 211, 209, 0.75);
+      border-radius: 1rem;
+      box-shadow: 0 1px 2px rgba(74, 8, 8, 0.04), 0 12px 32px -20px rgba(74, 8, 8, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    @media (hover: hover) {
+      .card-hover:hover {
+        transform: translateY(-3px);
+        border-color: rgba(197, 150, 34, 0.65);
+        box-shadow: 0 2px 4px rgba(74, 8, 8, 0.05), 0 20px 40px -20px rgba(74, 8, 8, 0.38);
+      }
+    }
+    .card-hover:active { transform: scale(0.99); }
 
-    /* Form fields (16px stops iOS zoom-on-focus) */
-    .field { width:100%; min-height:48px; padding:.75rem 1rem; border-radius:.75rem; border:1px solid #D6D3D1; font-size:16px; background:#fff; color:#1C1917; transition:border-color .2s, box-shadow .2s; font-family:inherit; }
-    .field:focus { outline:none; border-color:var(--maroon-800); box-shadow:0 0 0 3px rgba(127,18,18,.14); }
+    /* Form fields */
+    .field {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #D6D3D1;
+      font-size: 16px;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+    .field:focus { outline: none; border-color: var(--maroon-800); box-shadow: 0 0 0 3px rgba(127, 18, 18, 0.14); }
 
-    /* Header + navigation */
-    #site-header { position:sticky; top:-56px; }   /* logo row scrolls away on mobile, nav chips stay pinned */
-    @media (min-width:640px){ #site-header { top:-64px; } }
-    @media (min-width:1280px){ #site-header { top:0; } }
-    .nav-link { position:relative; padding:.5rem 0; font-size:.8125rem; font-weight:600; color:#44403C; cursor:pointer; transition:color .2s; }
-    .nav-link::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--maroon-800); transform:scaleX(0); transform-origin:left; transition:transform .25s; }
-    .nav-link:hover, .nav-link.is-active { color:var(--maroon-800); }
-    .nav-link.is-active::after, .nav-link:hover::after { transform:scaleX(1); }
-    .chip { flex:none; display:inline-flex; align-items:center; gap:.375rem; min-height:38px; padding:.4rem .95rem; border-radius:999px; background:#fff; border:1px solid #E7E5E4; color:#44403C; font-size:.8125rem; font-weight:600; white-space:nowrap; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
-    .chip.is-active { background:var(--maroon-800); border-color:var(--maroon-800); color:#fff; }
-    #chip-bar { -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent); mask-image:linear-gradient(90deg,#000 94%,transparent); }
-    .no-scrollbar::-webkit-scrollbar { display:none; }
-    .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+    /* Header & Drawer */
+    #site-header { position: sticky; top: 0; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(25, 8, 8, 0.55);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 60;
+      width: min(82vw, 320px);
+      background: #fff;
+      border-right: 1px solid #E7E5E4;
+      box-shadow: 16px 0 40px -15px rgba(74, 8, 8, 0.35);
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-panel.open { transform: translateX(0); }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .drawer-item:hover { background: var(--ivory); color: var(--maroon-800); }
+    .drawer-item.is-active { background: #FDF2F2; color: var(--maroon-800); font-weight: 700; }
 
     /* Page views */
-    .page-view { display:none; }
-    .page-view.active { display:block; animation:fadeUp .3s ease-out both; }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeUp 0.3s ease-out both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
     /* Hero */
-    .hero-track { display:flex; transition:transform .7s cubic-bezier(.22,1,.36,1); touch-action:pan-y; }
-    .hero-track picture { flex:0 0 100%; display:block; }
-    .hero-track img { display:block; width:100%; height:auto; object-fit:cover; }
+    .hero-track { display: flex; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
+    .hero-track picture { flex: 0 0 100%; display: block; }
+    .hero-track img { display: block; width: 100%; height: auto; object-fit: cover; }
 
     /* Variant swatches */
-    .variant { display:block; text-align:center; cursor:pointer; }
-    .variant .thumb { aspect-ratio:3/4; border-radius:.625rem; overflow:hidden; border:2px solid #E7E5E4; opacity:.8; transition:all .2s; }
-    .variant .cap { display:block; margin-top:.375rem; font-size:.75rem; font-weight:600; color:#57534E; }
-    .variant.is-active .thumb { border-color:var(--maroon-800); opacity:1; box-shadow:0 6px 14px -8px rgba(127,18,18,.7); }
-    .variant.is-active .cap { color:var(--maroon-800); }
+    .variant { display: block; text-align: center; cursor: pointer; }
+    .variant .thumb { aspect-ratio: 3/4; border-radius: 0.625rem; overflow: hidden; border: 2px solid #E7E5E4; opacity: 0.8; transition: all 0.2s; }
+    .variant .cap { display: block; margin-top: 0.375rem; font-size: 0.75rem; font-weight: 600; color: #57534E; }
+    .variant.is-active .thumb { border-color: var(--maroon-800); opacity: 1; box-shadow: 0 6px 14px -8px rgba(127, 18, 18, 0.7); }
+    .variant.is-active .cap { color: var(--maroon-800); }
 
     /* Modals */
-    .modal { position:fixed; inset:0; z-index:60; display:none; align-items:flex-start; justify-content:center; padding:1rem; background:rgba(25,8,8,.6); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); overflow-y:auto; }
-    .modal.open { display:flex; animation:fadeIn .2s ease-out; }
-    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-    .modal.sheet { align-items:flex-end; padding:0; }
-    @media (min-width:640px){ .modal.sheet { align-items:center; padding:1rem; } }
-    .sheet-pad { padding-bottom:calc(1.5rem + env(safe-area-inset-bottom)); }
-    @media (min-width:640px){ .sheet-pad { padding-bottom:1.5rem; } }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(25, 8, 8, 0.6);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      overflow-y: auto;
+    }
+    .modal.open { display: flex; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal.sheet { align-items: flex-end; padding: 0; }
+    @media (min-width: 640px) { .modal.sheet { align-items: center; padding: 1rem; } }
+    .sheet-pad { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+    @media (min-width: 640px) { .sheet-pad { padding-bottom: 1.5rem; } }
 
     /* Mobile action dock */
-    #dock { position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:.625rem; padding:.625rem .75rem calc(.625rem + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-top:1px solid #E7E5E4; box-shadow:0 -8px 24px -16px rgba(74,8,8,.35); }
-    @media (min-width:768px){ #dock { display:none; } }
+    #dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      gap: 0.625rem;
+      padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #E7E5E4;
+      box-shadow: 0 -8px 24px -16px rgba(74, 8, 8, 0.35);
+    }
+    @media (min-width: 768px) { #dock { display: none; } }
 
-    /* Blog carousel on mobile */
-    .snap-row { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-1rem; padding-inline:1rem; padding-bottom:.5rem; }
-    .snap-row > * { flex:0 0 82%; scroll-snap-align:start; }
-    @media (min-width:768px){ .snap-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; overflow:visible; margin-inline:0; padding-inline:0; } .snap-row > * { flex:initial; } }
+    /* Horizontal scroll rows */
+    .snap-row { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding-inline: 1rem; padding-bottom: 0.5rem; }
+    .snap-row > * { flex: 0 0 84%; scroll-snap-align: start; }
+    @media (min-width: 768px) {
+      .snap-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; overflow: visible; margin-inline: 0; padding-inline: 0; }
+      .snap-row > * { flex: initial; }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .prose-blog p { font-size:1.0625rem; line-height:1.85; color:#44403C; }
-    .prose-blog p + p { margin-top:1.25rem; }
-    .prose-blog p:first-child::first-letter { font-family:'Playfair Display',serif; font-size:3.2rem; line-height:.9; float:left; padding:.25rem .5rem 0 0; color:var(--maroon-800); font-weight:700; }
+    .prose-blog p { font-size: 1.03125rem; line-height: 1.85; color: #44403C; }
+    .prose-blog p + p { margin-top: 1.25rem; }
+    .prose-blog p:first-child::first-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.3rem;
+      line-height: 0.85;
+      float: left;
+      padding: 0.2rem 0.5rem 0 0;
+      color: var(--maroon-800);
+      font-weight: 700;
+    }
 
-    @media (prefers-reduced-motion:reduce){ *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body class="font-sans antialiased">
 
   <!-- ANNOUNCEMENT BAR -->
-  <div class="bg-maroon-900 text-amber-50 h-11 sm:h-9 flex items-center justify-center px-4 border-b border-gold-500/40 overflow-hidden">
-    <p id="announcement-text" class="text-center text-[11px] sm:text-xs font-semibold uppercase leading-tight tracking-[0.1em] sm:tracking-[0.16em]" style="transition:opacity .45s ease, transform .45s ease;">
+  <div class="bg-maroon-900 text-amber-50 h-10 sm:h-9 flex items-center justify-center px-4 border-b border-gold-500/40 overflow-hidden">
+    <p id="announcement-text" class="text-center text-[11px] sm:text-xs font-semibold uppercase leading-tight tracking-[0.12em] sm:tracking-[0.16em]" style="transition:opacity .45s ease, transform .45s ease;">
       SURAT BIGGEST MANUFACTURERS — DIRECT FACTORY OUTLET
     </p>
   </div>
 
-  <!-- HEADER -->
+  <!-- HEADER: Left (Triple-line Menu) | Center (Logo + Aruna Textile Hub) | Right (Visible Search Button) -->
   <header id="site-header" class="z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
-    <div class="wrap h-14 sm:h-16 xl:h-20 flex items-center justify-between gap-3">
+    <div class="wrap h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
 
-      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left cursor-pointer shrink-0" aria-label="Aruna Textile Hub — Home">
-        <img src="3D PNG.jpg" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" alt="Aruna Textile Hub" class="h-10 sm:h-12 xl:h-14 w-auto object-contain rounded bg-stone-950 p-1" />
-        <div id="logo-fallback" class="hidden items-center gap-2.5">
-          <div class="w-10 h-10 rounded-lg bg-maroon-800 text-gold-400 font-serif font-bold flex items-center justify-center text-lg">AH</div>
-          <div>
-            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-maroon-900 leading-none">ARUNA</span>
-            <span class="block text-[10px] font-bold tracking-[0.2em] text-gold-600 uppercase mt-1">Textile Hub • Surat</span>
-          </div>
-        </div>
-      </button>
-
-      <nav class="hidden xl:flex items-center gap-7" aria-label="Main">
-        <button onclick="navigateTo('home')" data-nav="home" class="nav-link">Home</button>
-        <button onclick="openCategory('kurti')" data-nav="kurti" class="nav-link">Kurti</button>
-        <button onclick="openCategory('silk')" data-nav="silk" class="nav-link">Silk Saree</button>
-        <button onclick="openCategory('fancy')" data-nav="fancy" class="nav-link">Fancy Saree</button>
-        <button onclick="openCategory('dress')" data-nav="dress" class="nav-link">Dress Material</button>
-        <button onclick="openCategory('fabric')" data-nav="fabric" class="nav-link">Fabric</button>
-        <button onclick="navigateTo('return-policy')" data-nav="return-policy" class="nav-link">Return Policy</button>
-        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link">Contact</button>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button onclick="openSearchModal()" aria-label="Search catalogue" class="w-11 h-11 inline-flex items-center justify-center rounded-xl border border-stone-200 hover:border-maroon-800 text-stone-700 hover:text-maroon-800 transition cursor-pointer">
-          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <!-- Left: Triple-Line Hamburger Menu Button -->
+      <div class="flex items-center justify-start">
+        <button onclick="openMenuDrawer()" aria-label="Open navigation menu" class="inline-flex items-center gap-2.5 h-11 px-3 sm:px-3.5 rounded-xl border border-stone-200 bg-ivory/70 hover:border-maroon-800 text-maroon-900 transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider">Menu</span>
         </button>
-        <button onclick="openCategory('kurti')" class="btn btn-gold btn-sm hidden md:inline-flex">Latest Arrivals</button>
-        <a href="https://wa.me/919875014186?text=Hello%20Aruna%20Textile%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20collections." target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden md:inline-flex">WhatsApp Us</a>
       </div>
+
+      <!-- Center: Logo + ARUNA TEXTILE HUB • SURAT -->
+      <div class="flex items-center justify-center">
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer" aria-label="Aruna Textile Hub — Home">
+          <img src="3D PNG.jpg" onerror="this.style.display='none';" alt="Aruna Textile Hub Logo" class="w-9 h-9 sm:w-11 sm:h-11 object-contain rounded-lg bg-maroon-900 p-1 shrink-0 shadow-sm" />
+          <div class="text-center sm:text-left">
+            <span class="block font-serif text-[1.2rem] sm:text-[1.6rem] font-bold tracking-[0.04em] text-maroon-900 leading-none">ARUNA</span>
+            <span class="block text-[9px] sm:text-[10.5px] font-bold tracking-[0.18em] text-gold-600 uppercase mt-1 leading-none">Textile Hub • Surat</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right: Visible Search Button (Opposite to Triple-Line Menu) -->
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="openSearchModal()" aria-label="Search catalogue" class="inline-flex items-center gap-2 h-11 px-3 sm:px-4 rounded-xl border border-stone-300 bg-ivory hover:border-maroon-800 text-stone-700 hover:text-maroon-900 transition cursor-pointer shadow-2xs">
+          <svg class="w-4 h-4 text-maroon-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="text-xs sm:text-[13px] font-semibold text-stone-600">Search<span class="hidden md:inline"> collections...</span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="menuBackdrop" class="drawer-backdrop" onclick="closeMenuDrawer()"></div>
+  <aside id="menuDrawer" class="drawer-panel" aria-label="Site Navigation">
+    <div class="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between bg-ivory">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-maroon-900 text-gold-400 font-serif font-bold flex items-center justify-center text-base">AH</div>
+        <div>
+          <p class="font-serif text-lg font-bold text-maroon-900 leading-none">ARUNA</p>
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600 mt-1">Surat Factory Outlet</p>
+        </div>
+      </div>
+      <button onclick="closeMenuDrawer()" aria-label="Close menu" class="w-10 h-10 inline-flex items-center justify-center rounded-xl text-stone-500 hover:text-maroon-900 hover:bg-white cursor-pointer text-lg">✕</button>
     </div>
 
-    <!-- Mobile / tablet nav chips (stay pinned while the logo row scrolls away) -->
-    <nav id="chip-bar" aria-label="Sections" class="xl:hidden relative flex items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6 py-2 bg-ivory border-t border-stone-200">
-      <button onclick="openSearchModal()" class="chip" aria-label="Search">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Search
-      </button>
-      <button onclick="navigateTo('home')" data-nav="home" class="chip">Home</button>
-      <button onclick="openCategory('kurti')" data-nav="kurti" class="chip">Kurti</button>
-      <button onclick="openCategory('silk')" data-nav="silk" class="chip">Silk Saree</button>
-      <button onclick="openCategory('fancy')" data-nav="fancy" class="chip">Fancy Saree</button>
-      <button onclick="openCategory('dress')" data-nav="dress" class="chip">Dress Material</button>
-      <button onclick="openCategory('fabric')" data-nav="fabric" class="chip">Fabric</button>
-      <button onclick="navigateTo('return-policy')" data-nav="return-policy" class="chip">Return Policy</button>
-      <button onclick="navigateTo('contact')" data-nav="contact" class="chip mr-6">Contact</button>
+    <nav class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-1">
+      <p class="px-3 pt-1 pb-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-stone-400">Collections</p>
+      <button onclick="drawerGo(() => navigateTo('home'))" data-nav="home" class="drawer-item"><span>Home</span><span class="text-xs text-stone-400">→</span></button>
+      <button onclick="drawerGo(() => openCategory('kurti'))" data-nav="kurti" class="drawer-item"><span>Kurti Section</span><span class="text-xs text-stone-400">→</span></button>
+      <button onclick="drawerGo(() => openCategory('silk'))" data-nav="silk" class="drawer-item"><span>Silk Saree</span><span class="text-xs text-stone-400">→</span></button>
+      <button onclick="drawerGo(() => openCategory('fancy'))" data-nav="fancy" class="drawer-item"><span>Fancy Saree</span><span class="text-xs text-stone-400">→</span></button>
+      <button onclick="drawerGo(() => openCategory('dress'))" data-nav="dress" class="drawer-item"><span>Dress Material</span><span class="text-xs text-stone-400">→</span></button>
+      <button onclick="drawerGo(() => openCategory('fabric'))" data-nav="fabric" class="drawer-item"><span>Fabric Section</span><span class="text-xs text-stone-400">→</span></button>
+
+      <div class="my-3 border-t border-stone-200"></div>
+      <p class="px-3 pt-1 pb-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-stone-400">Wholesale Desk</p>
+      <button onclick="drawerGo(() => navigateTo('return-policy'))" data-nav="return-policy" class="drawer-item"><span>Return & Exchange Policy</span><span class="text-xs text-stone-400">→</span></button>
+      <button onclick="drawerGo(() => navigateTo('contact'))" data-nav="contact" class="drawer-item"><span>Contact & Factory Visit</span><span class="text-xs text-stone-400">→</span></button>
     </nav>
-  </header>
+
+    <div class="p-4 border-t border-stone-200 bg-ivory space-y-2.5">
+      <a href="https://wa.me/919875014186?text=Hello%20Aruna%20Textile%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20collections." target="_blank" rel="noopener" class="btn btn-primary w-full btn-sm">WhatsApp Sales Desk</a>
+      <a href="tel:+919875014186" class="btn btn-ghost w-full btn-sm num-aligned">Call +91 98750 14186</a>
+    </div>
+  </aside>
 
   <!-- =====================================================================
        PAGE 1: HOME
   ====================================================================== -->
   <main id="page-home" class="page-view active">
 
-    <!-- HERO SLIDER
-         Desktop uses the 1920x720 image. Mobile uses the <source> tag: replace its srcset with your own
-         square-ish mobile banner (e.g. 1000x750) so nothing important gets cropped. -->
+    <!-- HERO SLIDER -->
     <section class="relative bg-ivory border-b border-stone-200" aria-roledescription="carousel" aria-label="Featured collections">
       <div class="overflow-hidden" id="banner-viewport">
         <div id="banner-track" class="hero-track">
@@ -222,13 +409,52 @@
       <div id="banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center bg-white/85 px-2 py-0.5 rounded-full z-10"></div>
     </section>
 
-    <!-- QUICK TRUST STRIP -->
-    <section class="bg-white border-b border-stone-200">
-      <div class="wrap grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-4 py-5">
-        <div class="flex items-start gap-2.5"><span class="text-gold-500 text-[10px] mt-1.5">◆</span><div><p class="text-[13px] sm:text-sm font-bold text-maroon-900 leading-tight">Direct Factory Outlet</p><p class="text-xs text-stone-500 mt-0.5">No middlemen, Surat</p></div></div>
-        <div class="flex items-start gap-2.5"><span class="text-gold-500 text-[10px] mt-1.5">◆</span><div><p class="text-[13px] sm:text-sm font-bold text-maroon-900 leading-tight">Set-Wise Wholesale</p><p class="text-xs text-stone-500 mt-0.5">4 to 8 pieces per set</p></div></div>
-        <div class="flex items-start gap-2.5"><span class="text-gold-500 text-[10px] mt-1.5">◆</span><div><p class="text-[13px] sm:text-sm font-bold text-maroon-900 leading-tight">30% Advance + 70% COD</p><p class="text-xs text-stone-500 mt-0.5">Pan-India delivery</p></div></div>
-        <div class="flex items-start gap-2.5"><span class="text-gold-500 text-[10px] mt-1.5">◆</span><div><p class="text-[13px] sm:text-sm font-bold text-maroon-900 leading-tight">Live Video Selection</p><p class="text-xs text-stone-500 mt-0.5">Check fabric before you order</p></div></div>
+    <!-- WHY PEOPLE CHOOSE US (Reference Image 1 Style in Maroon/Gold Theme) -->
+    <section class="bg-ivory border-b border-stone-200 section">
+      <div class="wrap">
+        <div class="max-w-3xl mb-8 sm:mb-10">
+          <p class="eyebrow">Why People Choose Us</p>
+          <h2 class="h-display text-[1.75rem] sm:text-4xl mt-2">Why Boutiques & Retailers Source From Aruna Textile Hub</h2>
+          <p class="text-stone-600 text-sm sm:text-base mt-2.5">Vertical Surat textile manufacturing with strict quality control, transparent set-wise billing, and Pan-India logistics.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Card 1 -->
+          <div class="card p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-800/15 text-maroon-800 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M4 20V8l6 4V8l6 4V4h4v16"/></svg>
+            </div>
+            <h3 class="h-sub text-base sm:text-[17px]">Factory-Direct Pricing</h3>
+            <p class="text-stone-600 text-xs sm:text-[13.5px] leading-relaxed mt-2">Zero middleman markup. Direct Surat mill rates on Cotton, Rayon, Muslin, Banarasi Silk, and Organza catalogs.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-800/15 text-maroon-800 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="h-sub text-base sm:text-[17px]">100% Quality Checked</h3>
+            <p class="text-stone-600 text-xs sm:text-[13.5px] leading-relaxed mt-2">Every 4 to 8 piece full set undergoes fabric GSM, embroidery finishing, and color-fastness inspection before dispatch.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-800/15 text-maroon-800 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14v-4z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>
+            </div>
+            <h3 class="h-sub text-base sm:text-[17px]">Live Video Selection</h3>
+            <p class="text-stone-600 text-xs sm:text-[13.5px] leading-relaxed mt-2">Inspect real fabric texture, borders, and color charts over live video call from our Surat showroom before booking.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-800/15 text-maroon-800 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <h3 class="h-sub text-base sm:text-[17px]">Flexible B2B & COD</h3>
+            <p class="text-stone-600 text-xs sm:text-[13.5px] leading-relaxed mt-2">GST-compliant billing with 30% booking advance and 70% Cash on Delivery across India via VRL, TCI & Maruti.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -249,7 +475,7 @@
             </span>
             <span class="flex items-center justify-between gap-2 p-3.5 sm:p-5">
               <span class="block min-w-0">
-                <span class="block font-serif text-[1.0625rem] sm:text-xl font-bold text-maroon-900 leading-snug">Kurti Section</span>
+                <span class="block h-sub text-[1rem] sm:text-lg">Kurti Section</span>
                 <span class="block text-xs sm:text-[13px] text-stone-500 mt-1 leading-snug">Cotton, Rayon, Muslin & Festive Kurtis</span>
               </span>
               <span class="hidden sm:inline-block shrink-0 text-xs font-bold text-maroon-800 border border-maroon-800/30 px-3 py-2 rounded-lg group-hover:bg-maroon-800 group-hover:text-white transition">Explore</span>
@@ -262,7 +488,7 @@
             </span>
             <span class="flex items-center justify-between gap-2 p-3.5 sm:p-5">
               <span class="block min-w-0">
-                <span class="block font-serif text-[1.0625rem] sm:text-xl font-bold text-maroon-900 leading-snug">Silk Saree</span>
+                <span class="block h-sub text-[1rem] sm:text-lg">Silk Saree</span>
                 <span class="block text-xs sm:text-[13px] text-stone-500 mt-1 leading-snug">Banarasi, Kanjeevaram & Bridal Silk</span>
               </span>
               <span class="hidden sm:inline-block shrink-0 text-xs font-bold text-maroon-800 border border-maroon-800/30 px-3 py-2 rounded-lg group-hover:bg-maroon-800 group-hover:text-white transition">Explore</span>
@@ -275,7 +501,7 @@
             </span>
             <span class="flex items-center justify-between gap-2 p-3.5 sm:p-5">
               <span class="block min-w-0">
-                <span class="block font-serif text-[1.0625rem] sm:text-xl font-bold text-maroon-900 leading-snug">Fancy Saree</span>
+                <span class="block h-sub text-[1rem] sm:text-lg">Fancy Saree</span>
                 <span class="block text-xs sm:text-[13px] text-stone-500 mt-1 leading-snug">Organza, Jimmy Choo & Designer Wear</span>
               </span>
               <span class="hidden sm:inline-block shrink-0 text-xs font-bold text-maroon-800 border border-maroon-800/30 px-3 py-2 rounded-lg group-hover:bg-maroon-800 group-hover:text-white transition">Explore</span>
@@ -288,22 +514,22 @@
             </span>
             <span class="flex items-center justify-between gap-2 p-3.5 sm:p-5">
               <span class="block min-w-0">
-                <span class="block font-serif text-[1.0625rem] sm:text-xl font-bold text-maroon-900 leading-snug">Dress Material</span>
+                <span class="block h-sub text-[1rem] sm:text-lg">Dress Material</span>
                 <span class="block text-xs sm:text-[13px] text-stone-500 mt-1 leading-snug">Unstitched Suits & Dupatta Collections</span>
               </span>
               <span class="hidden sm:inline-block shrink-0 text-xs font-bold text-maroon-800 border border-maroon-800/30 px-3 py-2 rounded-lg group-hover:bg-maroon-800 group-hover:text-white transition">Explore</span>
             </span>
           </button>
 
+          <!-- Fabric Section: Cleaned (No extra button, opens Fabric page on tap just like other cards) -->
           <button onclick="openCategory('fabric')" class="card card-hover group block text-left overflow-hidden cursor-pointer col-span-2">
             <span class="grid md:grid-cols-2 h-full">
               <span class="block aspect-[16/9] md:aspect-auto bg-ivory overflow-hidden">
                 <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80" alt="Fabric Section" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </span>
-              <span class="flex flex-col justify-center items-start gap-3 p-5 sm:p-8">
-                <span class="block font-serif text-xl sm:text-2xl font-bold text-maroon-900">Fabric Section</span>
-                <span class="block text-sm text-stone-600 leading-relaxed">Mill-direct Cotton, Silk, Georgette, Viscose, and Custom Digital Print fabrics supplied in bulk lumps for boutiques and garment manufacturers.</span>
-                <span class="inline-block text-xs font-bold text-maroon-800 border border-maroon-800/30 px-4 py-2.5 rounded-lg group-hover:bg-maroon-800 group-hover:text-white transition">Explore Fabric Range</span>
+              <span class="flex flex-col justify-center items-start gap-2.5 p-4 sm:p-8">
+                <span class="block h-sub text-lg sm:text-xl">Fabric Section</span>
+                <span class="block text-xs sm:text-sm text-stone-600 leading-relaxed">Mill-direct Cotton, Silk, Georgette, Viscose, and Custom Digital Print fabrics supplied in bulk lumps for boutiques and garment manufacturers.</span>
               </span>
             </span>
           </button>
@@ -336,7 +562,7 @@
 
           <div class="lg:col-span-6 space-y-5">
             <p class="eyebrow">Company Heritage & Credibility</p>
-            <h2 class="h-display text-[1.625rem] sm:text-4xl">Built on Direct Manufacturing Integrity in Surat</h2>
+            <h2 class="h-display text-[1.75rem] sm:text-4xl">Built on Direct Manufacturing Integrity in Surat</h2>
             <p class="text-stone-600 text-[15px] sm:text-base leading-relaxed">
               Founded by <strong class="text-stone-900">Mr. Samrat Patil</strong> in Surat, Gujarat, <strong class="text-stone-900">Aruna Textile Hub — Factory Outlet</strong> was established with one clear mission: eliminating middlemen so retail showrooms and regional wholesalers across India can source directly at authentic factory rates.
             </p>
@@ -351,7 +577,7 @@
               </div>
               <div>
                 <p class="text-xs uppercase tracking-wider text-stone-500 font-semibold">GST Registered</p>
-                <p class="text-sm font-bold text-maroon-900 mt-1 break-all">24XXXXX0000X1Z5</p>
+                <p class="text-sm font-bold text-maroon-900 mt-1 break-all num-aligned">24XXXXX0000X1Z5</p>
               </div>
               <div class="col-span-2 sm:col-span-1">
                 <p class="text-xs uppercase tracking-wider text-stone-500 font-semibold">Supply Reach</p>
@@ -362,14 +588,72 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          <div class="card p-5 sm:p-6"><span class="font-serif text-2xl text-gold-500 font-semibold">01</span><h3 class="font-serif text-lg sm:text-xl font-bold text-maroon-900 mt-1 leading-snug">Minimum Order: ₹25,000 – ₹30,000</h3><p class="text-stone-600 text-sm mt-2">Strictly set-wise wholesale supply (4 to 8 pieces per set). Single pieces are not sold.</p></div>
-          <div class="card p-5 sm:p-6"><span class="font-serif text-2xl text-gold-500 font-semibold">02</span><h3 class="font-serif text-lg sm:text-xl font-bold text-maroon-900 mt-1 leading-snug">30% Advance + 70% COD</h3><p class="text-stone-600 text-sm mt-2">Pan-India Cash on Delivery facility available with 30% booking confirmation.</p></div>
-          <div class="card p-5 sm:p-6"><span class="font-serif text-2xl text-gold-500 font-semibold">03</span><h3 class="font-serif text-lg sm:text-xl font-bold text-maroon-900 mt-1 leading-snug">Bulk Order Customization</h3><p class="text-stone-600 text-sm mt-2">Custom designs, color charts, and private labeling available for high-volume orders.</p></div>
-          <div class="card p-5 sm:p-6"><span class="font-serif text-2xl text-gold-500 font-semibold">04</span><h3 class="font-serif text-lg sm:text-xl font-bold text-maroon-900 mt-1 leading-snug">Complimentary Surat Pickup</h3><p class="text-stone-600 text-sm mt-2">Free pickup and drop taxi service from Surat Railway Station or Airport for visiting buyers.</p></div>
-          <div class="card p-5 sm:p-6"><span class="font-serif text-2xl text-gold-500 font-semibold">05</span><h3 class="font-serif text-lg sm:text-xl font-bold text-maroon-900 mt-1 leading-snug">Live Video Call Selection</h3><p class="text-stone-600 text-sm mt-2">Inspect fabric texture, embroidery, and color shades live over video call before placing an order.</p></div>
-          <div class="card p-5 sm:p-6"><span class="font-serif text-2xl text-gold-500 font-semibold">06</span><h3 class="font-serif text-lg sm:text-xl font-bold text-maroon-900 mt-1 leading-snug">Multi-Language & Logistics</h3><p class="text-stone-600 text-sm mt-2">Support in English, Hindi, Gujarati, Marathi, Tamil & Telugu. Dispatched via VRL, TCI, Maruti & Mahavir.</p></div>
+          <div class="card p-5 sm:p-6"><span class="num-aligned text-lg text-gold-600 font-bold tracking-wider">01</span><h3 class="h-sub text-base sm:text-lg mt-1.5">Minimum Order: ₹25,000 – ₹30,000</h3><p class="text-stone-600 text-sm mt-2">Strictly set-wise wholesale supply (4 to 8 pieces per set). Single pieces are not sold.</p></div>
+          <div class="card p-5 sm:p-6"><span class="num-aligned text-lg text-gold-600 font-bold tracking-wider">02</span><h3 class="h-sub text-base sm:text-lg mt-1.5">30% Advance + 70% COD</h3><p class="text-stone-600 text-sm mt-2">Pan-India Cash on Delivery facility available with 30% booking confirmation.</p></div>
+          <div class="card p-5 sm:p-6"><span class="num-aligned text-lg text-gold-600 font-bold tracking-wider">03</span><h3 class="h-sub text-base sm:text-lg mt-1.5">Bulk Order Customization</h3><p class="text-stone-600 text-sm mt-2">Custom designs, color charts, and private labeling available for high-volume orders.</p></div>
+          <div class="card p-5 sm:p-6"><span class="num-aligned text-lg text-gold-600 font-bold tracking-wider">04</span><h3 class="h-sub text-base sm:text-lg mt-1.5">Complimentary Surat Pickup</h3><p class="text-stone-600 text-sm mt-2">Free pickup and drop taxi service from Surat Railway Station or Airport for visiting buyers.</p></div>
+          <div class="card p-5 sm:p-6"><span class="num-aligned text-lg text-gold-600 font-bold tracking-wider">05</span><h3 class="h-sub text-base sm:text-lg mt-1.5">Live Video Call Selection</h3><p class="text-stone-600 text-sm mt-2">Inspect fabric texture, embroidery, and color shades live over video call before placing an order.</p></div>
+          <div class="card p-5 sm:p-6"><span class="num-aligned text-lg text-gold-600 font-bold tracking-wider">06</span><h3 class="h-sub text-base sm:text-lg mt-1.5">Multi-Language & Logistics</h3><p class="text-stone-600 text-sm mt-2">Support in English, Hindi, Gujarati, Marathi, Tamil & Telugu. Dispatched via VRL, TCI, Maruti & Mahavir.</p></div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS & JOIN BROADCAST GROUP (Reference Image 5 in Maroon/Gold Theme) -->
+    <section class="section bg-white border-b border-stone-200">
+      <div class="wrap space-y-8 sm:space-y-10">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Verified Trade Partners</p>
+          <h2 class="h-display text-[1.75rem] sm:text-4xl mt-2">What Retailers & Boutique Owners Say</h2>
+        </div>
+
+        <!-- 3 Review Cards -->
+        <div class="snap-row no-scrollbar">
+          <div class="card p-5 sm:p-6 flex flex-col justify-between">
+            <p class="text-stone-700 text-sm leading-relaxed">“We started ordering wholesale sets for our boutique and are impressed by the fabric consistency and wide 2026 catalog range. Dispatch from Surat is always on time.”</p>
+            <div class="pt-4 mt-5 border-t border-stone-200/80 flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-maroon-900">Kiraan Sehgal</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Pune • Boutique</span>
+            </div>
+          </div>
+
+          <div class="card p-5 sm:p-6 flex flex-col justify-between">
+            <p class="text-stone-700 text-sm leading-relaxed">“Ordered bulk cotton kurti and dress material sets from Hyderabad. Wholesale rates are genuinely factory-direct and the video call team shows every color clearly.”</p>
+            <div class="pt-4 mt-5 border-t border-stone-200/80 flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-maroon-900">Mubeena Begum</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Hyderabad • Retailer</span>
+            </div>
+          </div>
+
+          <div class="card p-5 sm:p-6 flex flex-col justify-between">
+            <p class="text-stone-700 text-sm leading-relaxed">“Very professional B2B handling for our Chennai showroom. Clear set pricing, safe transport packing via VRL, and reliable repeat stock support.”</p>
+            <div class="pt-4 mt-5 border-t border-stone-200/80 flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-maroon-900">Karthik Subramanian</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Chennai • Wholesaler</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Join Daily Surat Wholesale Catalog Broadcast Box -->
+        <div class="rounded-2xl p-6 sm:p-8 bg-ivory border border-gold-500/45 shadow-[0_12px_32px_-20px_rgba(74,8,8,.25)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="eyebrow mb-1">Daily Factory Updates</p>
+            <h3 class="h-display text-2xl sm:text-[1.75rem]">Join Daily Surat Wholesale Catalog Broadcast</h3>
+            <p class="text-stone-600 text-sm mt-1.5">Receive new catalog PDFs, wholesale rate lists, and same-day dispatch alerts directly on WhatsApp.</p>
+          </div>
+
+          <form onsubmit="submitBroadcastGroup(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <select id="bgCountry" aria-label="Country code" class="field sm:w-36 num-aligned font-semibold text-sm">
+              <option value="+91">India (+91)</option>
+              <option value="+971">UAE (+971)</option>
+              <option value="+44">UK (+44)</option>
+              <option value="+1">USA (+1)</option>
+              <option value="+94">Sri Lanka (+94)</option>
+            </select>
+            <input type="tel" id="bgPhone" required placeholder="Enter WhatsApp number..." class="field sm:w-60 num-aligned" />
+            <button type="submit" class="btn btn-primary shrink-0 px-6">Join Group</button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -378,7 +662,7 @@
       <div class="wrap">
         <div class="mb-8 sm:mb-10">
           <p class="eyebrow">Factory Journal</p>
-          <h2 class="h-display text-[1.625rem] sm:text-4xl mt-2">Stories, Guides & Market Insights</h2>
+          <h2 class="h-display text-[1.75rem] sm:text-4xl mt-2">Stories, Guides & Market Insights</h2>
         </div>
 
         <div class="snap-row no-scrollbar">
@@ -386,7 +670,7 @@
             <span class="block aspect-[16/10] bg-ivory overflow-hidden"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Blog 1" loading="lazy" class="w-full h-full object-cover" /></span>
             <span class="block p-5 sm:p-6">
               <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Inside Surat Manufacturing</span>
-              <span class="block font-serif text-lg sm:text-xl font-bold text-maroon-900 leading-snug mt-2">How Direct Factory Sourcing Increases Retail Margins by 30%</span>
+              <span class="block h-sub text-base sm:text-lg mt-2">How Direct Factory Sourcing Increases Retail Margins by 30%</span>
               <span class="block text-stone-600 text-sm mt-2 line-clamp-3">Discover how buying directly from a Surat manufacturer eliminates multi-tier broker commissions and improves stock freshness.</span>
               <span class="block text-sm font-bold text-maroon-800 mt-4">Read Full Article →</span>
             </span>
@@ -395,7 +679,7 @@
             <span class="block aspect-[16/10] bg-ivory overflow-hidden"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80" alt="Blog 2" loading="lazy" class="w-full h-full object-cover" /></span>
             <span class="block p-5 sm:p-6">
               <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Buyer Guide</span>
-              <span class="block font-serif text-lg sm:text-xl font-bold text-maroon-900 leading-snug mt-2">Planning Your First Surat Textile Market Visit: Complete Checklist</span>
+              <span class="block h-sub text-base sm:text-lg mt-2">Planning Your First Surat Textile Market Visit: Complete Checklist</span>
               <span class="block text-stone-600 text-sm mt-2 line-clamp-3">Everything outstation retailers from Maharashtra, South India, and North India should know before visiting Surat Ring Road.</span>
               <span class="block text-sm font-bold text-maroon-800 mt-4">Read Full Article →</span>
             </span>
@@ -404,7 +688,7 @@
             <span class="block aspect-[16/10] bg-ivory overflow-hidden"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80" alt="Blog 3" loading="lazy" class="w-full h-full object-cover" /></span>
             <span class="block p-5 sm:p-6">
               <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Quality Standards</span>
-              <span class="block font-serif text-lg sm:text-xl font-bold text-maroon-900 leading-snug mt-2">How We Ensure 100% Color Fastness & Fabric Durability</span>
+              <span class="block h-sub text-base sm:text-lg mt-2">How We Ensure 100% Color Fastness & Fabric Durability</span>
               <span class="block text-stone-600 text-sm mt-2 line-clamp-3">A behind-the-scenes look at our dyeing, weaving, and multi-stage quality inspection process at Aruna Textile Hub.</span>
               <span class="block text-sm font-bold text-maroon-800 mt-4">Read Full Article →</span>
             </span>
@@ -435,7 +719,7 @@
       <div class="rounded-2xl p-6 sm:p-10 border border-gold-500/40 bg-gradient-to-br from-ivory to-gold-100/60 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="space-y-1.5 max-w-xl">
           <p class="eyebrow">Complete Digital Lookbook</p>
-          <h3 id="cat-pdf-heading" class="font-serif text-xl sm:text-2xl font-bold text-maroon-900">Download Complete PDF Catalogue</h3>
+          <h3 id="cat-pdf-heading" class="h-display text-2xl sm:text-3xl">Download Complete PDF Catalogue</h3>
           <p class="text-sm text-stone-600">Receive full set-wise catalogues and factory rate sheets directly on WhatsApp.</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-3">
@@ -466,7 +750,7 @@
 
         <div class="lg:col-span-6 bg-ivory p-5 sm:p-8 rounded-2xl border border-stone-200 space-y-5">
           <div>
-            <span id="pd-code" class="eyebrow">DESIGN CODE: ATH-101</span>
+            <span id="pd-code" class="eyebrow num-aligned">DESIGN CODE: ATH-101</span>
             <h1 id="pd-name" class="h-display text-[1.75rem] sm:text-3xl mt-1.5">Design Title</h1>
             <p id="pd-active-color" class="text-sm font-semibold text-stone-700 mt-2">Selected Shade: Royal Crimson</p>
           </div>
@@ -502,7 +786,7 @@
         </div>
         <div id="blog-body" class="prose-blog"></div>
         <div class="rounded-2xl bg-ivory border border-gold-500/40 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p class="font-serif text-lg font-bold text-maroon-900">Want factory rates for your showroom?</p>
+          <p class="h-sub text-base sm:text-lg">Want factory rates for your showroom?</p>
           <a href="https://wa.me/919875014186?text=Hello%20Aruna%20Textile%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20collections." target="_blank" rel="noopener" class="btn btn-primary">Chat on WhatsApp</a>
         </div>
       </article>
@@ -523,10 +807,10 @@
         </div>
 
         <div class="space-y-4">
-          <div class="card p-5 sm:p-7 flex gap-4"><span class="font-serif text-3xl text-gold-500 font-semibold leading-none">1</span><div><h2 class="font-serif text-lg sm:text-xl font-bold text-maroon-900">Manufacturing Defect & Damage Exchange</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">Every parcel undergoes strict quality inspection before dispatch. However, in the rare case of any manufacturing defect or transit damage, buyers can request a set-to-set exchange within <strong>7 days of parcel delivery</strong>.</p></div></div>
-          <div class="card p-5 sm:p-7 flex gap-4"><span class="font-serif text-3xl text-gold-500 font-semibold leading-none">2</span><div><h2 class="font-serif text-lg sm:text-xl font-bold text-maroon-900">Mandatory Parcel Opening Video</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">To ensure complete transparency, an uncut parcel opening video is mandatory when reporting any damaged or missing set from a sealed transport bundle.</p></div></div>
-          <div class="card p-5 sm:p-7 flex gap-4"><span class="font-serif text-3xl text-gold-500 font-semibold leading-none">3</span><div><h2 class="font-serif text-lg sm:text-xl font-bold text-maroon-900">Full Set Condition (No Loose Pieces)</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">Since we operate strictly as a wholesale manufacturer, exchanges are accepted only in <strong>complete, unused original set-wise packaging</strong> with factory tags intact. Loose or single pieces from a bundle cannot be exchanged.</p></div></div>
-          <div class="card p-5 sm:p-7 flex gap-4"><span class="font-serif text-3xl text-gold-500 font-semibold leading-none">4</span><div><h2 class="font-serif text-lg sm:text-xl font-bold text-maroon-900">Custom & Made-to-Order Production</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">Orders manufactured specifically under bulk customization (custom logo, custom dyeing, or bespoke embroidery) are non-returnable unless there is a verified production defect.</p></div></div>
+          <div class="card p-5 sm:p-7 flex gap-4"><span class="num-aligned text-xl text-gold-600 font-bold leading-none pt-1">01</span><div><h2 class="h-sub text-base sm:text-lg">Manufacturing Defect & Damage Exchange</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">Every parcel undergoes strict quality inspection before dispatch. However, in the rare case of any manufacturing defect or transit damage, buyers can request a set-to-set exchange within <strong>7 days of parcel delivery</strong>.</p></div></div>
+          <div class="card p-5 sm:p-7 flex gap-4"><span class="num-aligned text-xl text-gold-600 font-bold leading-none pt-1">02</span><div><h2 class="h-sub text-base sm:text-lg">Mandatory Parcel Opening Video</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">To ensure complete transparency, an uncut parcel opening video is mandatory when reporting any damaged or missing set from a sealed transport bundle.</p></div></div>
+          <div class="card p-5 sm:p-7 flex gap-4"><span class="num-aligned text-xl text-gold-600 font-bold leading-none pt-1">03</span><div><h2 class="h-sub text-base sm:text-lg">Full Set Condition (No Loose Pieces)</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">Since we operate strictly as a wholesale manufacturer, exchanges are accepted only in <strong>complete, unused original set-wise packaging</strong> with factory tags intact. Loose or single pieces from a bundle cannot be exchanged.</p></div></div>
+          <div class="card p-5 sm:p-7 flex gap-4"><span class="num-aligned text-xl text-gold-600 font-bold leading-none pt-1">04</span><div><h2 class="h-sub text-base sm:text-lg">Custom & Made-to-Order Production</h2><p class="text-stone-700 text-[15px] leading-relaxed mt-1.5">Orders manufactured specifically under bulk customization (custom logo, custom dyeing, or bespoke embroidery) are non-returnable unless there is a verified production defect.</p></div></div>
         </div>
       </div>
     </div>
@@ -543,18 +827,18 @@
       <div class="grid lg:grid-cols-12 gap-5 sm:gap-8">
         <div class="lg:col-span-6 bg-ivory p-5 sm:p-8 rounded-2xl border border-stone-200 space-y-4">
           <span class="eyebrow block">GST Verified Manufacturer</span>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-maroon-900">Aruna Textile Hub — Factory Outlet</h2>
-          <p class="text-stone-700 text-[15px]"><strong>Factory Address:</strong> Ring Road Textile Market Area, Surat, Gujarat — 395002, India</p>
-          <p class="text-stone-700 text-[15px]"><strong>Direct Sales & WhatsApp:</strong> +91 98750 14186</p>
+          <h2 class="h-sub text-xl sm:text-2xl">Aruna Textile Hub — Factory Outlet</h2>
+          <p class="text-stone-700 text-[15px]"><strong>Factory Address:</strong> Ring Road Textile Market Area, Surat, Gujarat — <span class="num-aligned">395002</span>, India</p>
+          <p class="text-stone-700 text-[15px]"><strong>Direct Sales & WhatsApp:</strong> <a href="tel:+919875014186" class="inline-block font-semibold text-maroon-900 hover:underline num-aligned">+91 98750 14186</a></p>
           <p class="text-stone-700 text-[15px]"><strong>Languages Supported:</strong> English, Hindi, Gujarati, Marathi, Tamil, Telugu</p>
           <div class="pt-2 flex flex-col sm:flex-row gap-3">
-            <a href="tel:+919875014186" class="btn btn-primary">Call +91 98750 14186</a>
+            <a href="tel:+919875014186" class="btn btn-primary num-aligned">Call +91 98750 14186</a>
             <a href="https://wa.me/919875014186?text=Hello%20Aruna%20Textile%20Hub%2C%20I%20would%20like%20to%20book%20a%20Surat%20factory%20visit%20and%20complimentary%20pickup." target="_blank" rel="noopener" class="btn btn-ghost">Book Surat Pickup</a>
           </div>
         </div>
 
         <div class="lg:col-span-6 card p-5 sm:p-8">
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-maroon-900 mb-1">Request Catalogue or Call Back</h3>
+          <h3 class="h-sub text-xl sm:text-2xl mb-1">Request Catalogue or Call Back</h3>
           <p class="text-sm text-stone-500 mb-5">Submit your business details to connect directly with our Surat sales desk on WhatsApp</p>
           <form onsubmit="submitContactForm(event)" class="space-y-4">
             <input type="text" id="cName" required autocomplete="name" placeholder="Your Name / Shop Name *" class="field" />
@@ -579,8 +863,8 @@
     <div class="h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
     <div class="wrap py-10 sm:py-14 grid gap-8 md:grid-cols-3">
       <div class="space-y-3">
-        <p class="font-serif text-xl font-bold text-white tracking-wide">ARUNA TEXTILE HUB</p>
-        <p class="text-sm leading-relaxed text-stone-300/90">Factory Outlet, Ring Road Textile Market Area, Surat, Gujarat — 395002. Set-wise wholesale supply across India.</p>
+        <p class="font-serif text-2xl font-bold text-white tracking-wide">ARUNA TEXTILE HUB</p>
+        <p class="text-sm leading-relaxed text-stone-300/90">Factory Outlet, Ring Road Textile Market Area, Surat, Gujarat — <span class="num-aligned">395002</span>. Set-wise wholesale supply across India.</p>
       </div>
       <div>
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400 mb-3">Explore</p>
@@ -595,14 +879,15 @@
           <button onclick="navigateTo('contact')" class="text-left py-2 hover:text-white cursor-pointer">Surat Factory Address</button>
         </div>
       </div>
-      <div class="space-y-3">
+      <!-- Fixed: Phone link is inline-block w-fit so clicking empty space next to the number will NOT trigger a call -->
+      <div class="space-y-3 flex flex-col items-start">
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">Talk to Sales</p>
-        <a href="tel:+919875014186" class="block text-lg font-semibold text-white">+91 98750 14186</a>
+        <a href="tel:+919875014186" class="inline-block w-fit text-lg font-bold text-white hover:text-gold-400 transition num-aligned py-0.5">+91 98750 14186</a>
         <a href="https://wa.me/919875014186?text=Hello%20Aruna%20Textile%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20collections." target="_blank" rel="noopener" class="btn btn-gold btn-sm">WhatsApp Us</a>
       </div>
     </div>
     <div class="border-t border-white/10">
-      <p class="wrap py-4 text-xs text-stone-400 text-center">© 2026 Aruna Textile Hub. All Rights Reserved. Set-Wise Wholesale Only.</p>
+      <p class="wrap py-4 text-xs text-stone-400 text-center num-aligned">© 2026 Aruna Textile Hub. All Rights Reserved. Set-Wise Wholesale Only.</p>
     </div>
   </footer>
 
@@ -619,7 +904,7 @@
   <div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="Search collections" onclick="if(event.target===this)closeSearchModal()">
     <div class="bg-white rounded-2xl w-full max-w-lg mt-10 sm:mt-20 p-5 sm:p-6 border border-stone-200 shadow-2xl space-y-4 self-start">
       <div class="flex items-center justify-between gap-3">
-        <h3 class="font-serif text-lg sm:text-xl font-bold text-maroon-900">Search Collections & Fabrics</h3>
+        <h3 class="h-sub text-lg sm:text-xl">Search Collections & Fabrics</h3>
         <button onclick="closeSearchModal()" aria-label="Close search" class="w-11 h-11 -mr-2 inline-flex items-center justify-center text-stone-400 hover:text-stone-900 text-xl cursor-pointer">✕</button>
       </div>
       <input type="search" id="searchInput" oninput="runSearch(this.value)" onkeydown="if(event.key==='Enter')openFirstResult()" placeholder="Kurti, Banarasi, Silk, Organza, Cotton..." class="field" autocomplete="off" />
@@ -627,12 +912,12 @@
     </div>
   </div>
 
-  <!-- REQUEST MODAL (bottom sheet on mobile) -->
+  <!-- REQUEST MODAL -->
   <div id="pdfModal" class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-6 sheet-pad border border-gold-500/50 shadow-2xl relative">
       <button onclick="closeModal()" aria-label="Close" class="absolute top-2 right-2 w-11 h-11 inline-flex items-center justify-center text-stone-400 hover:text-stone-900 text-xl cursor-pointer">✕</button>
       <p class="eyebrow">Aruna Textile Hub • Surat</p>
-      <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-maroon-900 mt-1 pr-8">Request Details</h3>
+      <h3 id="modalTitle" class="h-sub text-xl sm:text-2xl mt-1 pr-8">Request Details</h3>
       <p class="text-sm text-stone-500 mt-1 mb-4">Enter your shop details to connect directly on WhatsApp:</p>
       <form onsubmit="submitModal(event)" class="space-y-3.5">
         <input type="text" id="mBuyerName" required autocomplete="name" placeholder="Your Name / Shop Name *" class="field" />
@@ -666,7 +951,23 @@
       }, 420);
     }, 3400);
 
-    // 2. CATALOGUE DATA
+    // 2. DRAWER MENU CONTROLS
+    function openMenuDrawer() {
+      document.getElementById('menuBackdrop').classList.add('open');
+      document.getElementById('menuDrawer').classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+    function closeMenuDrawer() {
+      document.getElementById('menuBackdrop').classList.remove('open');
+      document.getElementById('menuDrawer').classList.remove('open');
+      unlockIfNoModal();
+    }
+    function drawerGo(fn) {
+      closeMenuDrawer();
+      fn();
+    }
+
+    // 3. CATALOGUE DATA
     const imgPool = [
       "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
       "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
@@ -710,7 +1011,7 @@
       }
     ];
 
-    // 3. ROUTER (browser Back button now works on mobile)
+    // 4. ROUTER
     let state = { p: 'home' };
     let currentCategoryKey = 'kurti';
     let currentCategoryTitle = 'Kurti Section';
@@ -768,14 +1069,9 @@
     function setActiveNav(s) {
       const active = (s.p === 'category' || s.p === 'product-detail') ? s.key : (s.p === 'blog' ? 'home' : s.p);
       document.querySelectorAll('[data-nav]').forEach(el => el.classList.toggle('is-active', el.dataset.nav === active));
-      const bar = document.getElementById('chip-bar');
-      const chip = bar.querySelector('.chip.is-active');
-      if (chip && bar.offsetParent !== null) {
-        bar.scrollTo({ left: chip.offsetLeft - bar.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' });
-      }
     }
 
-    // 4. CATEGORY + PRODUCT + BLOG RENDERERS
+    // 5. CATEGORY + PRODUCT + BLOG RENDERERS
     function fillCategory(key) {
       const cat = categoriesData[key];
       document.getElementById('cat-title').innerText = cat.title;
@@ -799,8 +1095,8 @@
             <img src="${mainImg}" alt="${name}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
           </span>
           <span class="block p-3 sm:p-4">
-            <span class="block text-xs font-bold text-gold-600 tracking-wide">${code}</span>
-            <span class="block text-sm font-bold text-stone-900 leading-snug mt-0.5">${name}</span>
+            <span class="block text-xs font-bold text-gold-600 tracking-wide num-aligned">${code}</span>
+            <span class="block text-sm font-bold text-stone-900 leading-snug mt-0.5 num-aligned">${name}</span>
             <span class="block text-xs font-semibold text-maroon-800 mt-2">View colors →</span>
           </span>`;
         grid.appendChild(card);
@@ -858,7 +1154,7 @@
       document.getElementById('blog-body').innerHTML = b.body;
     }
 
-    // 5. SEARCH
+    // 6. SEARCH
     const searchIndex = [
       { name: "Kurti Section (Cotton, Rayon, Muslin)", kw: "kurti kurtis cotton rayon muslin festive", action: () => openCategory('kurti') },
       { name: "Silk Saree (Banarasi, Kanjeevaram, Bridal)", kw: "silk saree sari banarasi kanjeevaram bridal zari", action: () => openCategory('silk') },
@@ -904,7 +1200,7 @@
       if (lastResults.length) { closeSearchModal(); lastResults[0].action(); }
     }
 
-    // 6. HERO SLIDER (auto + swipe + arrows)
+    // 7. HERO SLIDER
     let bannerIndex = 0, bannerTimer;
     const track = document.getElementById('banner-track');
     const dotsBox = document.getElementById('banner-dots');
@@ -940,7 +1236,7 @@
     goToBanner(0);
     startBanner();
 
-    // 7. MODALS & WHATSAPP ROUTING
+    // 8. MODALS & WHATSAPP ROUTING
     let currentTopic = 'Wholesale Catalogue';
     function openModal(topic) {
       currentTopic = topic;
@@ -955,10 +1251,13 @@
     }
     function closeAllModals() {
       document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+      document.getElementById('menuBackdrop').classList.remove('open');
+      document.getElementById('menuDrawer').classList.remove('open');
       document.body.classList.remove('no-scroll');
     }
     function unlockIfNoModal() {
-      if (!document.querySelector('.modal.open')) document.body.classList.remove('no-scroll');
+      const anyOpen = document.querySelector('.modal.open') || document.getElementById('menuDrawer').classList.contains('open');
+      if (!anyOpen) document.body.classList.remove('no-scroll');
     }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
 
@@ -975,6 +1274,13 @@
       const city = document.getElementById('cCity').value.trim();
       const cat = document.getElementById('cCat').value;
       window.open(waLink(`Hello Aruna Textile Hub!\n*Category:* ${cat}\n*Name/Shop:* ${name}\n*City:* ${city}`), '_blank');
+    }
+    function submitBroadcastGroup(e) {
+      e.preventDefault();
+      const code = document.getElementById('bgCountry').value;
+      const phone = document.getElementById('bgPhone').value.trim();
+      window.open(waLink(`Hello Aruna Textile Hub! Please add my number (${code} ${phone}) to your Daily Surat Wholesale Catalog Broadcast group.`), '_blank');
+      document.getElementById('bgPhone').value = '';
     }
 
     // Initial state
